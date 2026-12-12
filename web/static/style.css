@@ -1,1 +1,403 @@
-﻿
+﻿/* ====== BASE DE LA PAGE ====== */
+
+/* Le * s'applique à TOUS les éléments de la page.
+   box-sizing: border-box = la largeur d'un élément inclut
+   son padding et sa bordure (plus simple pour calculer les tailles) */
+
+body {
+       margin: 0;
+       font-family: Arial, sans-serif;
+       background-color: var(--fond);
+       color: var(--texte);
+}
+
+
+
+/* .container = la balise <main class="container"> de layout.html,
+qui contient le contenu de chaque page */
+.container {
+    max-width: 1100px;               /* le contenu ne dépasse jamais 1100 px de large */
+    margin: 0 auto;                 /*  0 en haut/bas, auto à gauche/droite = centré dans la page */
+    padding: 20px;                 /*   20px d'espace à l'interieur, sur les 4 cotés */
+}
+
+/* ====== BARRE DE NAVIGATION ===== *.container*/
+
+/* .navbar = la balise <header class="navbar"> tout en haut de la page */
+.navbar {
+    display: flex;                        /* range les enfants (logo + nav) côte à côte sur une ligne */
+    justify-content: space-between;      /* logo collé à gauche, liens collés à droite */
+    align-items: center;                /* centre verticalement le logo et les liens */
+    padding: 15px 30px;                /* 15 px en haut/bas, 30 px à gauche/droite */
+    background-color: var(--sombre);  /* fond bleu-gris très foncé */
+    position: sticky;                /* la barre "colle" en haut de l'écran quand on fait défiler */
+    top: 0;                         /* ... collée à 0 px du haut */
+    z-index: 10;                   /* passe AU-DESSUS des cartes (sinon les cartes glissent par-dessus) */
+
+}
+
+/* .logo = le lien "MangaDex · DataDex" */
+.logo {
+    color: var(--carte);                /* texte blanc pour ressortir sur le fond foncé */
+    font-size: 20px;              /* plus gros que le texte normal */
+    font-weight: bold;           /* en gras */
+    text-decoration: none;      /* enlève le soulignement des liens */
+}
+
+
+/* "nav a" = les balises <a> qui sont DANS la balise <nav>
+   (Accueil, Collection, Recherche, Favoris, À propos) */
+nav a {
+    color: var(--lien-nav);                    /* gris clair */
+    text-decoration: none;              /* pas de soulignement */
+    margin-left: 20px;                 /* 20 px d'espace entre chaque lien */
+}
+
+/* :hover = quand la souris passe sur le lien */
+nav a:hover {
+    color: var(--carte);                       /* le lien devient blanc au survol */
+}
+
+/* ===== BLOC D'ACCUEIL (hero) ===== */
+
+/* .hero = la <section class="hero"> avec le grand titre de l'accueil */
+.hero {
+    background-color: var(--carte);              /* fond blanc pour le détacher du fond gris */
+    padding: 40px;                         /* beaucoup d'espace interieur pour que ça respire */
+    border-radius: 10px;                  /* coins arrondis */
+    text-align: center;                  /* centre le titre, le texte et les boutons*/
+    margin-bottom: 30px;                /* espace avant le titre "À la une" */
+}
+
+/* "h1" tout court = la balise <h1>, mais seulement celle DANS .hero */
+.hero h1 {
+    margin-top: 0;                      /* enlève l'espace inutile au-dessus du titre */
+    color: var(--titre);                     /* même couleur que la barre de navigation */
+}
+
+/* ===== BOUTONS ===== */
+
+/* .btn = les liens qui ont class="btn" (ex : "Parcourir la collection") */
+.btn {
+    display: inline-block;    /* permet au lien d'avoir un padding comme un vrai bouton*/
+    padding: 10px 20px;      /* 10px en haut/bas, 20 px à gauche/droite */
+    background-color: var(--orange);          /* orange */
+    color: var(--carte);                       /* texte blanc */
+    text-decoration: none;              /* pas de soulignement */
+    border-radius: 6px;                 /* coins arrondis */
+    margin: 5px;                        /* un peu d'espace entre deux boutons */
+   }
+
+.btn:hover {
+    background-color: var(--orange-fonce);          /* orange un peu plus foncé au survol */
+ }
+
+   /* .btn-secondary = le 2e bouton ("Rechercher un manga").
+      Il a les DEUX classes : class="btn btn-secondary".
+      Il garde donc tout le style de .btn, et on change juste les couleurs */
+.btn-secondary {
+    background-color: var(--carte);
+    color: var(--orange);                     /* texte orange */
+    border: 2px solid var(--orange);          /* bordure orange de 2 px */
+   }
+
+.btn-secondary:hover {
+    background-color: var(--survol-secondaire);          /* orange très très clair au survol */
+}
+
+/* ===== GRILLE DE CARTES ===== */
+
+/* .grid = la <div class="grid"> qui contient toutes les cartes */
+.grid {
+    display: grid;                                              /* active la mise en grille (lignes + colonnes) */
+    grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); /* autant de colonnes que possible, chacune d'au moins 180 px */
+    gap: 20px;                                                  /* 20 px d'espace entre les cartes */
+}
+
+/* .card = chaque <article class="card"> (un manga) */
+.card {
+    background-color: var(--carte);            /* carte blanche sur le fond gris */
+    border-radius: 10px;                /* coins arrondis */
+    overflow: hidden;                   /* coupe ce qui dépasse : l'image suit les coins arrondis */
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* ombre légère sous la carte */
+    transition: transform 0.2s;         /* l'effet de survol (plus bas) se fait en douceur, en 0,2 s */
+}
+
+.card:hover {
+    transform: translateY(-4px);        /* la carte monte de 4 px au survol */
+}
+
+/* "img" DANS .card = la couverture du manga */
+.card img {
+    width: 100%;                        /* l'image prend toute la largeur de la carte */
+    height: 260px;                      /* toutes les images ont la même hauteur */
+    object-fit: cover;                  /* l'image remplit la zone sans être déformée (les bords sont rognés si besoin) */
+    display: block;                     /* enlève le petit espace vide sous l'image */
+}
+
+/* .card-body = la partie texte sous l'image */
+.card-body {
+    padding: 12px;                      /* espace autour du texte */
+}
+
+.card-body h3 {
+    font-size: 16px;                    /* titre pas trop gros, les titres de manga sont souvent longs */
+    margin: 0 0 6px 0;                  /* haut, droite, bas, gauche : seulement 6 px en dessous */
+}
+
+.card-body h3 a {
+    color: var(--titre);                     /* titre foncé au lieu du bleu des liens */
+    text-decoration: none;              /* pas de soulignement */
+}
+
+.card-body h3 a:hover {
+    color: var(--orange);                     /* orange au survol, comme les boutons */
+}
+
+/* .meta = la petite ligne d'infos (statut · classement) */
+.meta {
+    color: var(--texte-doux);                     /* gris moyen : c'est une info secondaire */
+    font-size: 13px;                    /* plus petit que le texte normal */
+    margin: 0;
+}
+
+/* ===== PIED DE PAGE ===== */
+
+/* .footer = la <footer class="footer"> tout en bas de chaque page */
+.footer {
+    background-color: var(--sombre);          /* même fond foncé que la barre du haut : la page est "encadrée" */
+    color: var(--texte-footer);                     /* texte gris clair, discret */
+    text-align: center;                 /* texte centré */
+    padding: 20px;                      /* espace autour du texte */
+    margin-top: 40px;                   /* éloigne le pied de page du contenu au-dessus */
+    font-size: 14px;                    /* un peu plus petit que le texte normal */
+}
+
+/* le <p> dans le footer a une marge par défaut : on l'enlève
+   pour que le padding du footer suffise */
+.footer p {
+    margin: 0;
+}
+
+/* ===== FORMULAIRE DE FILTRES ===== */
+/* (Collection : listes déroulantes ; Recherche : champ texte + bouton) */
+
+.filters {
+    display: flex;                      /* les filtres côte à côte */
+    flex-wrap: wrap;                    /* s'il n'y a plus de place, ils passent à la ligne */
+    gap: 15px;                          /* espace entre chaque filtre */
+    align-items: center;                /* alignés verticalement */
+    background-color:var(--carte);            /* même style que les cartes */
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 25px;                /* espace avant la grille de résultats */
+}
+
+/* select = listes déroulantes, input = champ texte de la recherche */
+.filters select,
+.filters input {
+    padding: 8px;                       /* plus agréable à cliquer */
+    border: 1px solid var(--bordure);          /* bordure gris clair */
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+/* le champ de recherche prend toute la place restante */
+.filters input {
+    flex: 1;
+}
+
+/* ===== CORRECTION DES BOUTONS ===== */
+/* Sur la Recherche, .btn est un vrai <button> (pas un lien) :
+   le navigateur lui met une bordure grise par défaut */
+button.btn {
+    border: none;                       /* enlève cette bordure */
+    cursor: pointer;                    /* la souris devient une main au survol */
+    font-size: 14px;
+}
+
+/* ===== PAGINATION ===== */
+
+.pagination {
+    display: flex;
+    justify-content: center;            /* tout au centre */
+    align-items: center;
+    gap: 20px;                          /* espace entre Précédent, "Page x / y" et Suivant */
+    margin-top: 30px;
+}
+
+.pagination a {
+    padding: 8px 16px;
+    background-color: var(--carte);
+    color:  var(--orange);                     /* orange, comme les boutons */
+    border: 2px solid  var(--orange);
+    border-radius: 6px;
+    text-decoration: none;
+}
+
+.pagination a:hover {
+    background-color: var(--orange);          /* au survol : fond orange... */
+    color: var(--carte);                       /* ...et texte blanc (couleurs inversées) */
+}
+
+/* ===== PAGE DÉTAIL D'UN MANGA ===== */
+
+/* .detail = l'<article> qui contient la couverture (à gauche) et les infos (à droite) */
+.detail {
+    display: flex;                       /* couverture et infos côte à côte */
+    gap: 30px;                           /* espace entre les deux */
+    background-color: var(--carte);
+    padding: 30px;
+    border-radius: 10px;
+    align-items: flex-start;            /* les deux colonnes commencent en haut (sinon l'image s'étire) */
+}
+
+/* .detail-cover = la colonne de gauche avec l'image */
+.detail-cover {
+    flex-shrink: 0;                     /* cette colonne ne rétrécit jamais, même si le texte est long */
+}
+
+.detail-cover img {
+    width: 250px;                       /* largeur fixe de la couverture */
+    border-radius: 8px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); /* ombre un peu plus marquée que sur les cartes */
+    display: block;
+}
+
+/* .detail-info = la colonne de droite (titre, infos, description, bouton) */
+.detail-info h1 {
+    margin-top: 0;                      /* le titre s'aligne avec le haut de l'image */
+    color: var(--titre);
+}
+
+/* à l'étape 4, .meta a margin: 0 (pour les cartes).
+   Ici les lignes d'infos sont empilées : on remet un peu d'espace */
+.detail-info .meta {
+    margin-bottom: 8px;
+    font-size: 14px;
+}
+
+/* .description = le résumé du manga */
+.description {
+    line-height: 1.6;                   /* plus d'espace entre les lignes : un long texte est plus facile à lire */
+    margin: 20px 0;                     /* 20 px au-dessus et en dessous */
+}
+
+/* ===== BOUTON ROUGE (retirer des favoris) ===== */
+/* class="btn btn-danger" : il garde le style de .btn, on change juste la couleur */
+.btn-danger {
+    background-color: var(--rouge);          /* rouge : l'action retire quelque chose */
+}
+
+.btn-danger:hover {
+    background-color: var(--rouge-fonce);          /* rouge plus foncé au survol */
+}
+
+/* ===== PETITS ÉCRANS (téléphone) ===== */
+/* @media = ces règles s'appliquent SEULEMENT si l'écran fait 700 px de large ou moins */
+@media (max-width: 700px) {
+.detail {
+    flex-direction: column;         /* l'image passe AU-DESSUS du texte au lieu d'être à côté */
+}
+.detail-cover img {
+  width: 100%;                    /* l'image prend toute la largeur du téléphone */
+}
+}
+
+/* ===== PAGE À PROPOS (FAQ) ===== */
+
+/* .faq = la <section> qui contient les 4 questions/réponses */
+.faq {
+    background-color: var(--carte);
+    padding: 30px;
+    border-radius: 10px;
+}
+
+/* chaque question */
+.faq h2 {
+    font-size: 18px;
+    color: var(--orange);                     /* orange : les questions ressortent */
+    margin-top: 30px;
+}
+
+/* :first-child = seulement la PREMIÈRE question :
+   pas besoin d'espace au-dessus, elle est déjà en haut du bloc */
+.faq h2:first-child {
+    margin-top: 0;
+}
+
+/* chaque réponse */
+.faq p {
+    line-height: 1.6;                   /* comme la description : plus facile à lire */
+}
+
+/* <code> = les mots de code dans le texte (ex : net/http, /cover) */
+code {
+    background-color: var(--fond-code);          /* petit fond gris */
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: monospace;             /* police où toutes les lettres ont la même largeur, comme dans un éditeur */
+    font-size: 13px;
+    color: var(--texte-code);                     /* orange foncé */
+}
+
+/* ===== FINITIONS POUR TOUT LE SITE ===== */
+
+/* les grands titres des pages (Collection, Mes favoris, À propos...) */
+.container > h1 {
+    color: var(--titre);
+    margin-top: 10px;
+}
+
+/* le titre "À la une" de l'accueil et "Résultats pour..." de la recherche */
+.container > h2 {
+    color: var(--titre);
+}
+
+/* sur la page Favoris, le bouton "Supprimer" est dans un formulaire
+   sous le titre de la carte : on ajoute un peu d'espace */
+.card-body form {
+    margin-top: 10px;
+}
+
+/* ===== VARIABLES (les couleurs du site, définies UNE seule fois) ===== */
+/* :root = la racine de la page (<html>). Les variables définies ici
+   sont utilisables partout dans le fichier avec var(--nom) */
+:root {
+    --orange: #f97316;              /* couleur principale (boutons, liens au survol) */
+    --orange-fonce: #ea580c;        /* orange au survol des boutons */
+    --sombre: #1f2937;              /* barre du haut, pied de page, titres */
+    --fond: #f4f4f6;                /* fond de la page */
+    --carte: white;                 /* fond des cartes et des blocs */
+    --texte: #222;                  /* texte normal */
+    --texte-doux: #6b7280;          /* infos secondaires (.meta) */
+    --titre:  #1f2937;              /* couleur des titres */
+    --fond-code: #f3f4f6;           /* petit fond gris derrière les mots de code */
+    --texte-code: #c2410c;          /* couleur du texte dans les mots de code */
+    --rouge: #dc2626;               /* bouton "Retirer des favoris" */
+    --rouge-fonce: #b91c1c;         /* bouton rouge au survol */
+    --lien-nav: #d1d5db;            /* liens de la barre du haut */
+    --bordure: #d1d5db;             /* bordure des champs de filtre */
+    --texte-footer: #9ca3af;        /* texte du pied de page */
+    --survol-secondaire: #fff7ed;   /* fond du bouton secondaire au survol */
+
+}
+/* ===== MODE SOMBRE ===== */
+/* prefers-color-scheme: dark = le système de l'utilisateur est réglé en sombre.
+   On ne réécrit AUCUNE règle : on change seulement la valeur des variables,
+   et tout le site suit automatiquement */
+@media (prefers-color-scheme: dark) {
+    :root {
+        --sombre: #0b0f17;              /* barre du haut et pied de page encore plus sombres */
+        --fond: #111827;                /* fond de la page : presque noir */
+        --carte: #1f2937;               /* cartes : gris foncé (plus clair que le fond pour ressortir) */
+        --texte: #e5e7eb;               /* texte gris très clair */
+        --texte-doux: #9ca3af;          /* infos secondaires : gris moyen */
+        --titre: #f9fafb;               /* titres presque blancs */
+        --fond-code: #374151;           /* fond des mots de code */
+        --texte-code: #fdba74;          /* orange clair : lisible sur fond sombre */
+        --bordure: #4b5563;             /* bordures plus foncées */
+        --survol-secondaire: #374151;   /* survol du bouton secondaire */
+
+    }
+}
