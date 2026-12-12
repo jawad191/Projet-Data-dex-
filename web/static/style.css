@@ -38,7 +38,7 @@ qui contient le contenu de chaque page */
 
 /* .logo = le lien "MangaDex · DataDex" */
 .logo {
-    color: var(--carte);                /* texte blanc pour ressortir sur le fond foncé */
+    color: white;                /* texte blanc pour ressortir sur le fond foncé */
     font-size: 20px;              /* plus gros que le texte normal */
     font-weight: bold;           /* en gras */
     text-decoration: none;      /* enlève le soulignement des liens */
@@ -55,7 +55,7 @@ nav a {
 
 /* :hover = quand la souris passe sur le lien */
 nav a:hover {
-    color: var(--carte);                       /* le lien devient blanc au survol */
+    color: white;                       /* le lien devient blanc au survol */
 }
 
 /* ===== BLOC D'ACCUEIL (hero) ===== */
@@ -82,7 +82,7 @@ nav a:hover {
     display: inline-block;    /* permet au lien d'avoir un padding comme un vrai bouton*/
     padding: 10px 20px;      /* 10px en haut/bas, 20 px à gauche/droite */
     background-color: var(--orange);          /* orange */
-    color: var(--carte);                       /* texte blanc */
+    color: white;                       /* texte blanc */
     text-decoration: none;              /* pas de soulignement */
     border-radius: 6px;                 /* coins arrondis */
     margin: 5px;                        /* un peu d'espace entre deux boutons */
@@ -237,7 +237,7 @@ button.btn {
 
 .pagination a:hover {
     background-color: var(--orange);          /* au survol : fond orange... */
-    color: var(--carte);                       /* ...et texte blanc (couleurs inversées) */
+    color: white;                       /* ...et texte blanc (couleurs inversées) */
 }
 
 /* ===== PAGE DÉTAIL D'UN MANGA ===== */
