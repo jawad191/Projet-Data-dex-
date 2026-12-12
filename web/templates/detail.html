@@ -1,0 +1,31 @@
+﻿{{define "content"}}
+<article class="detail">
+  <div class="detail-cover">
+    {{if .Manga.CoverFileName}}
+      <img src="/cover?id={{.Manga.ID}}&file={{.Manga.CoverFileName}}" alt="{{.Manga.DisplayTitle}}" />
+    {{end}}
+  </div>
+  <div class="detail-info">
+    <h1>{{.Manga.DisplayTitle}}</h1>
+    <p class="meta"><strong>Auteur :</strong> {{.Manga.AuthorName}} | <strong>Année :</strong> {{.Manga.Attributes.Year}}</p>
+    <p class="meta"><strong>Statut :</strong> {{.Manga.Attributes.Status}} | <strong>Démographie :</strong> {{.Manga.Attributes.PublicationDemographic}} | <strong>Classification :</strong> {{.Manga.Attributes.ContentRating}}</p>
+    <p class="meta"><strong>Volumes recensés :</strong> {{.Volumes}} | <strong>Chapitres recensés :</strong> {{.Chapters}}</p>
+    {{if .Stats}}
+      <p class="meta"><strong>Commentaires forum MangaDex :</strong> {{.Stats.RepliesCount}} réponses (Thread #{{.Stats.ThreadID}})</p>
+    {{end}}
+    <p class="description">{{.Manga.DisplayDescription}}</p>
+
+    {{if .IsFavorite}}
+      <form method="POST" action="/favorites/remove">
+        <input type="hidden" name="id" value="{{.Manga.ID}}" />
+        <button class="btn btn-danger" type="submit">Retirer des favoris</button>
+      </form>
+    {{else}}
+      <form method="POST" action="/favorites/add">
+        <input type="hidden" name="id" value="{{.Manga.ID}}" />
+        <button class="btn" type="submit">Ajouter aux favoris</button>
+      </form>
+    {{end}}
+  </div>
+</article>
+{{end}}

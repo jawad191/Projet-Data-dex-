@@ -1,0 +1,74 @@
+﻿{{define "content"}}
+<h1>Collection de mangas ({{.TotalFiltered}} résultats)</h1>
+
+<form method="GET" action="/collection" class="filters">
+  <label>Statut :
+    <select name="status">
+      <option value="">Tous</option>
+      <option value="ongoing" {{if eq .Status "ongoing"}}selected{{end}}>En cours (ongoing)</option>
+      <option value="completed" {{if eq .Status "completed"}}selected{{end}}>Terminé (completed)</option>
+      <option value="hiatus" {{if eq .Status "hiatus"}}selected{{end}}>Pause (hiatus)</option>
+      <option value="cancelled" {{if eq .Status "cancelled"}}selected{{end}}>Annulé (cancelled)</option>
+    </select>
+  </label>
+
+  <label>Démographie :
+    <select name="demographic">
+      <option value="">Toutes</option>
+      <option value="shounen" {{if eq .Demographic "shounen"}}selected{{end}}>Shounen</option>
+      <option value="shoujo" {{if eq .Demographic "shoujo"}}selected{{end}}>Shoujo</option>
+      <option value="seinen" {{if eq .Demographic "seinen"}}selected{{end}}>Seinen</option>
+      <option value="josei" {{if eq .Demographic "josei"}}selected{{end}}>Josei</option>
+    </select>
+  </label>
+
+  <label>Classification :
+    <select name="rating">
+      <option value="">Toutes</option>
+      <option value="safe" {{if eq .Rating "safe"}}selected{{end}}>Safe</option>
+      <option value="suggestive" {{if eq .Rating "suggestive"}}selected{{end}}>Suggestive</option>
+      <option value="erotica" {{if eq .Rating "erotica"}}selected{{end}}>Erotica</option>
+    </select>
+  </label>
+
+  <label>Par page :
+    <select name="size">
+      <option value="10" {{if eq .PageSize 10}}selected{{end}}>10</option>
+      <option value="20" {{if eq .PageSize 20}}selected{{end}}>20</option>
+      <option value="30" {{if eq .PageSize 30}}selected{{end}}>30</option>
+    </select>
+  </label>
+
+  <button class="btn" type="submit">Appliquer</button>
+  <a class="btn btn-secondary" href="/collection">Réinitialiser</a>
+</form>
+
+{{if .Mangas}}
+<div class="grid">
+  {{range .Mangas}}
+  <article class="card">
+    {{if .CoverFileName}}
+      <img src="/cover?id={{.ID}}&file={{.CoverFileName}}" alt="{{.DisplayTitle}}" />
+    {{end}}
+    <div class="card-body">
+      <h3><a href="/manga/{{.ID}}">{{.DisplayTitle}}</a></h3>
+      <p class="meta">Auteur : {{.AuthorName}}</p>
+      <p class="meta">{{.Attributes.Status}} · {{.Attributes.PublicationDemographic}} · {{.Attributes.ContentRating}}</p>
+    </div>
+  </article>
+  {{end}}
+</div>
+
+<nav class="pagination">
+  {{if gt .Page 1}}
+    <a href="/collection?status={{.Status}}&demographic={{.Demographic}}&rating={{.Rating}}&size={{.PageSize}}&page={{sub .Page 1}}">« Précédent</a>
+  {{end}}
+  <span>Page {{.Page}} / {{.TotalPages}}</span>
+  {{if lt .Page .TotalPages}}
+    <a href="/collection?status={{.Status}}&demographic={{.Demographic}}&rating={{.Rating}}&size={{.PageSize}}&page={{add .Page 1}}">Suivant »</a>
+  {{end}}
+</nav>
+{{else}}
+<p>Aucun manga ne correspond à ces filtres.</p>
+{{end}}
+{{end}}

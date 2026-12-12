@@ -1,0 +1,28 @@
+﻿{{define "content"}}
+<h1>Recherche dans la collection</h1>
+<form method="GET" action="/search" class="filters">
+  <input type="text" name="q" value="{{.Query}}" placeholder="Titre, description ou auteur..." required />
+  <button class="btn" type="submit">Rechercher</button>
+</form>
+
+{{if .Query}}
+  <h2>Résultats pour « {{.Query}} » ({{len .Results}})</h2>
+  {{if .Results}}
+  <div class="grid">
+    {{range .Results}}
+    <article class="card">
+      {{if .CoverFileName}}
+        <img src="/cover?id={{.ID}}&file={{.CoverFileName}}" alt="{{.DisplayTitle}}" />
+      {{end}}
+      <div class="card-body">
+        <h3><a href="/manga/{{.ID}}">{{.DisplayTitle}}</a></h3>
+        <p class="meta">Auteur : {{.AuthorName}}</p>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{else}}
+  <p>Aucun résultat trouvé.</p>
+  {{end}}
+{{end}}
+{{end}}

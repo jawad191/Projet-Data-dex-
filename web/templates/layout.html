@@ -1,0 +1,29 @@
+﻿{{define "layout"}}
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}}</title>
+  <link rel="stylesheet" href="/static/style.css" />
+</head>
+<body>
+  <header class="navbar">
+    <a class="logo" href="/">MangaDex · DataDex</a>
+    <nav>
+      <a href="/">Accueil</a>
+      <a href="/collection">Collection</a>
+      <a href="/search">Recherche</a>
+      <a href="/favorites">Favoris</a>
+      <a href="/about">À propos</a>
+    </nav>
+  </header>
+  <main class="container">
+    {{block "content" .}}{{end}}
+  </main>
+  <footer class="footer">
+    <p>Projet DataDex (Go · HTML · CSS) — Données via API REST MangaDex</p>
+  </footer>
+</body>
+</html>
+{{end}}

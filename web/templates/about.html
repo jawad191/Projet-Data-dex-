@@ -1,0 +1,17 @@
+﻿{{define "content"}}
+<h1>À propos du projet &amp; Retour d'expérience (FAQ)</h1>
+
+<section class="faq">
+  <h2>1. Quelle a été votre principale difficulté et comment l'avez-vous surmontée ?</h2>
+  <p>La structure JSON imbriquée de MangaDex (champs multilingues comme <code>title</code> et <code>description</code> sous forme de dictionnaires <code>map[string]string</code>, relations étendues <code>cover_art</code> et <code>author</code>, ainsi que le blocage du hotlinking d'images) a demandé un décodage rigoureux et la création d'un proxy d'images en Go sur la route <code>/cover</code> avec un en-tête <code>User-Agent</code> conforme.</p>
+
+  <h2>2. De quelle fonctionnalité êtes-vous le plus fier et comment l'avez-vous implémentée ?</h2>
+  <p>Le moteur de recherche et de filtrage cumulable côté serveur (<code>SearchManga</code> et <code>FilterManga</code>), qui parcourt manuellement les slices en Go sans aucun paramètre de filtre API ni JavaScript, combiné à la persistance thread-safe des favoris dans <code>data/favorites.json</code>.</p>
+
+  <h2>3. Qu'avez-vous appris sur les API et sur Go, et quelles ressources vous ont le plus aidé ?</h2>
+  <p>Nous avons appris à manipuler <code>net/http</code>, les timeouts, les codes HTTP (notamment <code>429 Too Many Requests</code>), les tags <code>json:"..."</code>, les pointeurs et les templates <code>html/template</code> grâce au support de cours Go Web et à la documentation officielle MangaDex 5.13.1.</p>
+
+  <h2>4. Que feriez-vous différemment si c'était à refaire ?</h2>
+  <p>Nous mettrions en place dès le départ un cache disque léger ou un renouvellement automatique de jeton OAuth2 pour pouvoir exploiter des collections plus larges tout en restant largement sous la limite de 5 requêtes/seconde.</p>
+</section>
+{{end}}

@@ -1,0 +1,25 @@
+﻿{{define "content"}}
+<section class="hero">
+  <h1>Explorez le catalogue MangaDex</h1>
+  <p>Recherche manuelle, filtres cumulables, pagination dynamique et favoris persistants en Go pur ({{.Total}} mangas chargés).</p>
+  <div class="actions">
+    <a class="btn" href="/collection">Parcourir la collection</a>
+    <a class="btn btn-secondary" href="/search">Rechercher un manga</a>
+  </div>
+</section>
+
+<h2>À la une</h2>
+<div class="grid">
+  {{range .Featured}}
+  <article class="card">
+    {{if .CoverFileName}}
+      <img src="/cover?id={{.ID}}&file={{.CoverFileName}}" alt="{{.DisplayTitle}}" />
+    {{end}}
+    <div class="card-body">
+      <h3><a href="/manga/{{.ID}}">{{.DisplayTitle}}</a></h3>
+      <p class="meta">{{.Attributes.Status}} · {{.Attributes.ContentRating}}</p>
+    </div>
+  </article>
+  {{end}}
+</div>
+{{end}}
