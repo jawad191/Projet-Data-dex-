@@ -45,16 +45,16 @@ qui contient le contenu de chaque page */
 }
 
 
-/* "nav a" = les balises <a> qui sont DANS la balise <nav>
+/* ".navbar nav a" = les <a> du <nav> qui est DANS la .navbar (pas ceux de la pagination)
    (Accueil, Collection, Recherche, Favoris, À propos) */
-nav a {
-    color: var(--lien-nav);                    /* gris clair */
+.navbar nav a {
+    color: var(--lien-nav);              /* gris clair */
     text-decoration: none;              /* pas de soulignement */
     margin-left: 20px;                 /* 20 px d'espace entre chaque lien */
 }
 
 /* :hover = quand la souris passe sur le lien */
-nav a:hover {
+.navbar nav a:hover {
     color: white;                       /* le lien devient blanc au survol */
 }
 
@@ -62,7 +62,7 @@ nav a:hover {
 
 /* .hero = la <section class="hero"> avec le grand titre de l'accueil */
 .hero {
-    background-color: var(--carte);              /* fond blanc pour le détacher du fond gris */
+    background-color: var(--carte);         /* fond blanc pour le détacher du fond gris */
     padding: 40px;                         /* beaucoup d'espace interieur pour que ça respire */
     border-radius: 10px;                  /* coins arrondis */
     text-align: center;                  /* centre le titre, le texte et les boutons*/
@@ -72,7 +72,7 @@ nav a:hover {
 /* "h1" tout court = la balise <h1>, mais seulement celle DANS .hero */
 .hero h1 {
     margin-top: 0;                      /* enlève l'espace inutile au-dessus du titre */
-    color: var(--titre);                     /* même couleur que la barre de navigation */
+    color: var(--titre);               /* même couleur que la barre de navigation */
 }
 
 /* ===== BOUTONS ===== */
@@ -81,11 +81,11 @@ nav a:hover {
 .btn {
     display: inline-block;    /* permet au lien d'avoir un padding comme un vrai bouton*/
     padding: 10px 20px;      /* 10px en haut/bas, 20 px à gauche/droite */
-    background-color: var(--orange);          /* orange */
+    background-color: var(--orange);      /* orange */
     color: white;                       /* texte blanc */
-    text-decoration: none;              /* pas de soulignement */
-    border-radius: 6px;                 /* coins arrondis */
-    margin: 5px;                        /* un peu d'espace entre deux boutons */
+    text-decoration: none;               /* pas de soulignement */
+    border-radius: 6px;                  /* coins arrondis */
+    margin: 5px;                         /* un peu d'espace entre deux boutons */
    }
 
 .btn:hover {
@@ -116,7 +116,7 @@ nav a:hover {
 
 /* .card = chaque <article class="card"> (un manga) */
 .card {
-    background-color: var(--carte);            /* carte blanche sur le fond gris */
+    background-color: var(--carte);      /* carte blanche sur le fond gris */
     border-radius: 10px;                /* coins arrondis */
     overflow: hidden;                   /* coupe ce qui dépasse : l'image suit les coins arrondis */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* ombre légère sous la carte */
@@ -146,17 +146,17 @@ nav a:hover {
 }
 
 .card-body h3 a {
-    color: var(--titre);                     /* titre foncé au lieu du bleu des liens */
+    color: var(--titre);                 /* titre foncé au lieu du bleu des liens */
     text-decoration: none;              /* pas de soulignement */
 }
 
 .card-body h3 a:hover {
-    color: var(--orange);                     /* orange au survol, comme les boutons */
+    color: var(--orange);             /* orange au survol, comme les boutons */
 }
 
 /* .meta = la petite ligne d'infos (statut · classement) */
 .meta {
-    color: var(--texte-doux);                     /* gris moyen : c'est une info secondaire */
+    color: var(--texte-doux);            /* gris moyen : c'est une info secondaire */
     font-size: 13px;                    /* plus petit que le texte normal */
     margin: 0;
 }
@@ -165,8 +165,8 @@ nav a:hover {
 
 /* .footer = la <footer class="footer"> tout en bas de chaque page */
 .footer {
-    background-color: var(--sombre);          /* même fond foncé que la barre du haut : la page est "encadrée" */
-    color: var(--texte-footer);                     /* texte gris clair, discret */
+    background-color: var(--sombre);     /* même fond foncé que la barre du haut : la page est "encadrée" */
+    color: var(--texte-footer);          /* texte gris clair, discret */
     text-align: center;                 /* texte centré */
     padding: 20px;                      /* espace autour du texte */
     margin-top: 40px;                   /* éloigne le pied de page du contenu au-dessus */
