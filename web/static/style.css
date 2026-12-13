@@ -121,6 +121,8 @@ qui contient le contenu de chaque page */
     overflow: hidden;                   /* coupe ce qui dépasse : l'image suit les coins arrondis */
     box-shadow: 0 2px 6px rgba(0, 0, 0, 0.1); /* ombre légère sous la carte */
     transition: transform 0.2s;         /* l'effet de survol (plus bas) se fait en douceur, en 0,2 s */
+    display: flex;                     /* le contenu de la carte (image + texte) s'organise en flex... */
+    flex-direction: column;           /* ...les uns SOUS les autres */
 }
 
 .card:hover {
@@ -138,11 +140,18 @@ qui contient le contenu de chaque page */
 /* .card-body = la partie texte sous l'image */
 .card-body {
     padding: 12px;                      /* espace autour du texte */
+    flex: 1;                            /* la partie texte prend toute la hauteur restante de la carte */
 }
 
 .card-body h3 {
-    font-size: 16px;                    /* titre pas trop gros, les titres de manga sont souvent longs */
-    margin: 0 0 6px 0;                  /* haut, droite, bas, gauche : seulement 6 px en dessous */
+    font-size: 16px;                      /* titre pas trop gros, les titres de manga sont souvent longs */
+    margin: 0 0 6px 0;                   /* haut, droite, bas, gauche : seulement 6 px en dessous */
+    display: -webkit-box;               /* mode d'affichage spécial, nécessaire pour line-clamp */
+    -webkit-box-orient: vertical;      /* les lignes s'empilent verticalement */
+    -webkit-line-clamp: 2;            /* 2 lignes maximum */
+    line-clamp: 2;                   /* la version standard (pour les navigateurs récents) */
+    overflow: hidden;               /* cache le texte qui dépasse les 2 lignes */
+
 }
 
 .card-body h3 a {
@@ -358,6 +367,32 @@ code {
    sous le titre de la carte : on ajoute un peu d'espace */
 .card-body form {
     margin-top: 10px;
+}
+
+/* ====== NAVIGATION AU CLAVIER (accessibilité) ====== */
+
+/* :focus-visible = l'élément est selectioné au CLAVIER (touche tab).
+    Contrairement à focus, il ne s'active pas quans on clique à la souris :
+    le contour n'apparait que pour ceux qui en ont besoin */
+a:focus-visible,
+button:focus-visible,
+select:focus-visible,
+input:focus-visible {
+    outline: 3px solid var(--orange);
+    outline-offset: 2px;
+}
+
+/* les cartes : quand le lien du titre est sélectionné au clavier,
+   on met en valeur TOUTE la carte, comme au survol de la souris */
+.card:focus-within {
+    transform: translateY(-4px);          /* la carte monte, comme avec :hover */
+}
+
+/* les champs des filtres : au clic OU au clavier, la bordure devient orange
+   pour montrer dans quel champ on est en train d'écrire */
+.filters select:focus,
+.filters input:focus {
+    border-color: var(--orange);
 }
 
 /* ===== VARIABLES (les couleurs du site, définies UNE seule fois) ===== */
